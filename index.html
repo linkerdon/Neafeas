@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neafeas | Linktree</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fef6ff;
+            color: #5a4a6d;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, #fce4ff 0%, #e0f4ff 50%, #fff0f5 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* فقاعات خلفية كيوت */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffb6e1' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            z-index: 1;
+        }
+        
+        .profile-section {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 25px;
+        }
+        
+        .profile-img-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid white;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            transition: all 0.5s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+        }
+        
+        .profile-img-container::after {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 24px;
+            animation: sparkle 2s infinite alternate;
+        }
+        
+        .profile-name {
+            font-size: 36px;
+            font-weight: 800;
+            color: #ff69b4;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0px rgba(255, 182, 193, 0.3);
+            letter-spacing: -0.5px;
+        }
+        
+        .profile-description {
+            font-size: 18px;
+            color: #8a7a9e;
+            max-width: 90%;
+            margin: 0 auto 25px;
+            line-height: 1.5;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 12px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+        
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 18px;
+            padding: 20px 25px;
+            background-color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #5a4a6d;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .link-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transition: left 0.7s;
+        }
+        
+        .link-button:hover::before {
+            left: 100%;
+        }
+        
+        .link-button:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .link-button.tiktok {
+            background: linear-gradient(135deg, #ffd6e8 0%, #ffffff 100%);
+            border-color: #ff69b4;
+        }
+        
+        .link-button.tiktok:hover {
+            color: #ff1493;
+            background: linear-gradient(135deg, #ffc2dd 0%, #ffffff 100%);
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.2);
+        }
+        
+        .link-button.instagram {
+            background: linear-gradient(135deg, #ffd6f4 0%, #ffffff 100%);
+            border-color: #e1306c;
+        }
+        
+        .link-button.instagram:hover {
+            color: #e1306c;
+            background: linear-gradient(135deg, #ffc2eb 0%, #ffffff 100%);
+            box-shadow: 0 15px 30px rgba(225, 48, 108, 0.2);
+        }
+        
+        .link-button.facebook {
+            background: linear-gradient(135deg, #d6e4ff 0%, #ffffff 100%);
+            border-color: #1877f2;
+        }
+        
+        .link-button.facebook:hover {
+            color: #1877f2;
+            background: linear-gradient(135deg, #c2d7ff 0%, #ffffff 100%);
+            box-shadow: 0 15px 30px rgba(24, 119, 242, 0.2);
+        }
+        
+        .icon {
+            font-size: 28px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .link-button:hover .icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .link-button.tiktok .icon {
+            color: #ff69b4;
+            background-color: #ffe4f1;
+        }
+        
+        .link-button.instagram .icon {
+            color: #e1306c;
+            background-color: #ffe4f1;
+        }
+        
+        .link-button.facebook .icon {
+            color: #1877f2;
+            background-color: #e6eeff;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px dashed #ffb6c1;
+            color: #8a7a9e;
+            font-size: 15px;
+            width: 100%;
+        }
+        
+        .hearts {
+            color: #ff69b4;
+            font-size: 18px;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes sparkle {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.3); opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .profile-img-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .profile-name {
+                font-size: 30px;
+            }
+            
+            .profile-description {
+                font-size: 16px;
+            }
+            
+            .link-button {
+                padding: 18px 20px;
+                font-size: 17px;
+            }
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+        
+        /* تأثيرات إضافية كيوت */
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ffb6c1;
+            opacity: 0;
+            animation: float 5s infinite linear;
+            z-index: 0;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- قلوب عائمة في الخلفية -->
+    <div class="floating-heart" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="floating-heart" style="left: 20%; animation-delay: 1s;">💖</div>
+    <div class="floating-heart" style="left: 85%; animation-delay: 2s;">💗</div>
+    <div class="floating-heart" style="left: 75%; animation-delay: 3s;">💕</div>
+    <div class="floating-heart" style="left: 40%; animation-delay: 4s;">💝</div>
+    
+    <div class="container">
+        <div class="profile-section">
+            <div class="profile-img-container">
+                <img src="https://i.imgur.com/JW5hXZf.jpeg" alt="Neafeas" class="profile-img" id="profileImg">
+            </div>
+            <h1 class="profile-name">Neafeas</h1>
+            <p class="profile-description">Content creator & social media influencer ✨ Follow for daily updates and fun content! 🎀</p>
+            <div class="badge">Social Media Links</div>
+        </div>
+        
+        <div class="links-container">
+            <a href="https://www.tiktok.com/@neafeas?_r=1&_t=ZS-92ntzNPMMrc" target="_blank" class="link-button tiktok">
+                <div class="icon"><i class="fab fa-tiktok"></i></div>
+                <span>TikTok Profile</span>
+            </a>
+            
+            <a href="https://www.instagram.com/neafeas?igsh=dzRnbHRtNWxibmF3" target="_blank" class="link-button instagram">
+                <div class="icon"><i class="fab fa-instagram"></i></div>
+                <span>Instagram Profile</span>
+            </a>
+            
+            <a href="https://www.facebook.com/share/1DAjocKZRH/" target="_blank" class="link-button facebook">
+                <div class="icon"><i class="fab fa-facebook"></i></div>
+                <span>Facebook Page</span>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 Neafeas. All rights reserved. <span class="hearts">💖</span></p>
+            <p style="margin-top: 8px; font-size: 14px;">Made with love and sparkles ✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Ensure the profile image loads correctly
+        document.getElementById('profileImg').onerror = function() {
+            this.src = 'https://images.unsplash.com/photo-1494790108755-2616c113a1c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80';
+        };
+        
+        // Add animation to buttons when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.link-button');
+            buttons.forEach((button, index) => {
+                button.style.opacity = '0';
+                button.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    button.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    button.style.opacity = '1';
+                    button.style.transform = 'translateY(0)';
+                }, 200 + (index * 150));
+            });
+            
+            // إنشاء قلوب عائمة إضافية
+            const hearts = ['❤️', '💖', '💗', '💕', '💝', '💞', '💓'];
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 90 + 5 + '%';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    document.body.appendChild(heart);
+                    
+                    // إزالة القلب بعد انتهاء الأنيميشن
+                    setTimeout(() => {
+                        if (heart.parentNode) heart.parentNode.removeChild(heart);
+                    }, 5000);
+                }, i * 1000);
+            }
+        });
+    </script>
+</body>
+</html>
